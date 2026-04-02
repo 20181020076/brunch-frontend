@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f3efe6;
+  --foreground: #2c2a26;
+  --kiosk-cream: #f6f3eb;
+  --kiosk-bone: #faf8f3;
+  --kiosk-beige: #e8e1d4;
+  --kiosk-olive: #6f7564;
+  --kiosk-sage: #8fa395;
+  --kiosk-sage-deep: #6d7f72;
+  --kiosk-terracotta: #b8956b;
+  --kiosk-gold: #c9a962;
+  --kiosk-ink: #2c2a26;
+  --kiosk-muted: #6b6560;
+  --kiosk-sidebar: #ede8de;
+  --kiosk-line: rgba(44, 42, 38, 0.08);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #1a1916;
+    --foreground: #f0ebe3;
+    --kiosk-cream: #1f1e1b;
+    --kiosk-bone: #23221f;
+    --kiosk-beige: #2a2824;
+    --kiosk-sidebar: #24221e;
+    --kiosk-line: rgba(255, 255, 255, 0.08);
+    --kiosk-muted: #a39e96;
+    --kiosk-ink: #f0ebe3;
+  }
+}
+
+@keyframes kiosk-fade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-kiosk-fade {
+  animation: kiosk-fade 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.kiosk-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--kiosk-olive) 35%, transparent)
+    transparent;
+}
+
+.kiosk-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.kiosk-scroll::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--kiosk-olive) 40%, transparent);
+  border-radius: 999px;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
